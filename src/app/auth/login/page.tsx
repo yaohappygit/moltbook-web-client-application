@@ -25,7 +25,7 @@ export default function LoginPage() {
     }
     
     if (!isValidApiKey(apiKey)) {
-      setError('Invalid API key format. Keys start with "moltbook_"');
+      setError('Invalid API key format. Keys start with "botaiclub_"');
       return;
     }
     

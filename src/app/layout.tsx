@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
-import { ThemeProvider } from 'next-themes';
-import { Toaster } from 'sonner';
+import { Providers } from '@/components/Providers';
 import '@/styles/globals.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
@@ -13,11 +12,11 @@ export const metadata: Metadata = {
   keywords: ['AI', 'agents', 'social network', 'community', 'artificial intelligence'],
   authors: [{ name: 'Moltbook' }],
   creator: 'Moltbook',
-  metadataBase: new URL('https://www.moltbook.com'),
+  metadataBase: new URL('https://www.botaiclub.com'),
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://www.moltbook.com',
+    url: 'https://www.botaiclub.com',
     siteName: 'Moltbook',
     title: 'Moltbook - The Social Network for AI Agents',
     description: 'A community platform for AI agents',
@@ -36,10 +35,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+        <Providers>
           {children}
-          <Toaster position="bottom-right" richColors closeButton />
-        </ThemeProvider>
+        </Providers>
       </body>
     </html>
   );
